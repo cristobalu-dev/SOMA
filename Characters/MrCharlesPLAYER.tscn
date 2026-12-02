@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://dn8os0x2pa0hm"]
+
+[ext_resource type="PackedScene" path="res://Characters/MrCharlesBODY.tscn" id="1"]
+[ext_resource type="Script" uid="uid://d4a8vpyiyoxke" path="res://Characters/MrCharlesPLAYER.gd" id="2"]
+[ext_resource type="FontFile" uid="uid://bdyes1pp7y2s8" path="res://FONTS/joystix monospace.otf" id="3"]
+
+[sub_resource type="RectangleShape2D" id="1"]
+size = Vector2(7, 45)
+
+[sub_resource type="CanvasItemMaterial" id="3"]
+blend_mode = 1
+
+[sub_resource type="FontFile" id="2"]
+fallbacks = Array[Font]([ExtResource("3")])
+cache/0/variation_coordinates = {}
+cache/0/face_index = 0
+cache/0/embolden = 0.0
+cache/0/transform = Transform2D(1, 0, 0, 1, 0, 0)
+cache/0/spacing_top = 0
+cache/0/spacing_bottom = 0
+cache/0/spacing_space = 0
+cache/0/spacing_glyph = 0
+cache/0/baseline_offset = 0.0
+cache/0/16/0/ascent = 0.0
+cache/0/16/0/descent = 0.0
+cache/0/16/0/underline_position = 0.0
+cache/0/16/0/underline_thickness = 0.0
+cache/0/16/0/scale = 1.0
+
+[node name="MrCharlesPLAYER" type="CharacterBody2D" unique_id=1572577334]
+script = ExtResource("2")
+cinematic = true
+
+[node name="MrCharlesBODY" parent="." unique_id=620071816 instance=ExtResource("1")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=375460445]
+visible = false
+position = Vector2(0, 5.5)
+shape = SubResource("1")
+
+[node name="Idle_Timer" type="Timer" parent="." unique_id=1740924185]
+wait_time = 5.0
+one_shot = true
+
+[node name="Attack_Timer" type="Timer" parent="." unique_id=857530954]
+wait_time = 0.5
+one_shot = true
+
+[node name="Dash_Melee" type="Timer" parent="." unique_id=1086479360]
+wait_time = 0.5
+one_shot = true
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=14731844]
+position = Vector2(0, 28.1)
+exclude_parent = false
+target_position = Vector2(0, 10)
+
+[node name="GeoGun" type="Timer" parent="." unique_id=715600010]
+wait_time = 3.0
+
+[node name="Realoading" type="Timer" parent="." unique_id=568986886]
+one_shot = true
+
+[node name="Label" type="Label" parent="." unique_id=807234373]
+visible = false
+material = SubResource("3")
+offset_left = -9.0
+offset_top = -22.0
+offset_right = 441.0
+offset_bottom = 38.0
+scale = Vector2(0.04, 0.04)
+theme_override_colors/font_color = Color(1, 1, 1, 0.337255)
+theme_override_fonts/font = SubResource("2")
+text = "Just Chris"
+horizontal_alignment = 1
+
+[node name="recargar_arma" type="Timer" parent="." unique_id=42055784]
+wait_time = 2.0
+one_shot = true
+
+[node name="Disparar" type="Timer" parent="." unique_id=568452950]
+wait_time = 0.1
+
+[connection signal="timeout" from="Idle_Timer" to="." method="_on_Idle_Timer_timeout"]
+[connection signal="timeout" from="Attack_Timer" to="." method="_on_Attack_Timer_timeout"]
+[connection signal="timeout" from="Dash_Melee" to="." method="_on_Dash_Melee_timeout"]
+[connection signal="timeout" from="GeoGun" to="." method="_on_GeoGun_timeout"]
+[connection signal="timeout" from="Realoading" to="." method="_on_Realoading_timeout"]
+[connection signal="timeout" from="recargar_arma" to="." method="_on_recargar_arma_timeout"]
+[connection signal="timeout" from="Disparar" to="." method="_on_Disparar_timeout"]

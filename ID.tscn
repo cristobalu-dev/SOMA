@@ -1,0 +1,181 @@
+[gd_scene load_steps=8 format=2]
+
+[ext_resource path="res://FONTS/Minecraft.ttf" type="FontFile" id=1]
+[ext_resource path="res://SPRITES/SOMA_ITEM.png" type="Texture2D" id=2]
+
+[sub_resource type="FontFile" id=1]
+font_data = ExtResource( 1 )
+
+[sub_resource type="StyleBoxFlat" id=2]
+bg_color = Color( 1, 1, 1, 0 )
+border_width_bottom = 50
+border_color = Color( 1, 1, 1, 1 )
+border_blend = true
+
+[sub_resource type="CircleShape2D" id=3]
+radius = 8.0
+
+[sub_resource type="CanvasItemMaterial" id=4]
+
+[sub_resource type="FontFile" id=5]
+font_data = ExtResource( 1 )
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Panel" type="Panel" parent="."]
+offset_left = -120.0
+offset_top = -48.0
+offset_right = 112.0
+offset_bottom = 16.0
+
+[node name="Money" type="Area2D" parent="Panel"]
+position = Vector2( -64, 56 )
+
+[node name="Label" type="Label" parent="Panel/Money"]
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 34.0
+theme_override_fonts/font = SubResource( 1 )
+theme_override_styles/normal = SubResource( 2 )
+text = "+10"
+align = 1
+valign = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Panel/Money"]
+shape = SubResource( 3 )
+
+[node name="Objeto1" type="Area2D" parent="Panel"]
+position = Vector2( 79, 60 )
+
+[node name="Vidrio" type="Sprite2D" parent="Panel/Objeto1"]
+position = Vector2( 4, -7 )
+texture = ExtResource( 2 )
+hframes = 4
+vframes = 4
+frame = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Panel/Objeto1"]
+position = Vector2( 0, -5 )
+shape = SubResource( 3 )
+
+[node name="Precio" type="RichTextLabel" parent="Panel/Objeto1"]
+material = SubResource( 4 )
+offset_left = -14.0
+offset_top = -20.0
+offset_right = 136.0
+offset_bottom = 20.0
+scale = Vector2( 0.2, 0.2 )
+theme_override_fonts/normal_font = SubResource( 5 )
+bbcode_enabled = true
+text = "[center] [color=#00FFFF]10"
+text = " 10"
+scroll_active = false
+
+[node name="Objeto2" type="Area2D" parent="Panel"]
+position = Vector2( 112, 61 )
+
+[node name="Precio2" type="RichTextLabel" parent="Panel/Objeto2"]
+material = SubResource( 4 )
+offset_left = -15.0
+offset_top = -22.0
+offset_right = 135.0
+offset_bottom = 18.0
+scale = Vector2( 0.2, 0.2 )
+theme_override_fonts/normal_font = SubResource( 5 )
+bbcode_enabled = true
+text = "[center] [color=#00FFFF]50"
+text = " 50"
+scroll_active = false
+
+[node name="Hacha" type="Sprite2D" parent="Panel/Objeto2"]
+position = Vector2( 5, -7 )
+texture = ExtResource( 2 )
+hframes = 4
+vframes = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Panel/Objeto2"]
+position = Vector2( 0, -6 )
+shape = SubResource( 3 )
+
+[node name="Objeto3" type="Area2D" parent="Panel"]
+position = Vector2( 145, 60 )
+
+[node name="Precio3" type="RichTextLabel" parent="Panel/Objeto3"]
+material = SubResource( 4 )
+offset_left = -14.0
+offset_top = -20.0
+offset_right = 136.0
+offset_bottom = 20.0
+scale = Vector2( 0.2, 0.2 )
+theme_override_fonts/normal_font = SubResource( 5 )
+bbcode_enabled = true
+text = "[center] [color=#00FFFF]200"
+text = " 200"
+scroll_active = false
+
+[node name="Arma" type="Sprite2D" parent="Panel/Objeto3"]
+position = Vector2( 1, -8 )
+texture = ExtResource( 2 )
+hframes = 4
+vframes = 4
+frame = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Panel/Objeto3"]
+shape = SubResource( 3 )
+
+[node name="Objeto4" type="Area2D" parent="Panel"]
+position = Vector2( 176, 60 )
+
+[node name="Precio4" type="RichTextLabel" parent="Panel/Objeto4"]
+material = SubResource( 4 )
+offset_left = -14.0
+offset_top = -20.0
+offset_right = 136.0
+offset_bottom = 20.0
+scale = Vector2( 0.2, 0.2 )
+theme_override_fonts/normal_font = SubResource( 5 )
+bbcode_enabled = true
+text = "[center] [color=#00FFFF]25"
+text = " 25"
+scroll_active = false
+
+[node name="Linterna" type="Sprite2D" parent="Panel/Objeto4"]
+position = Vector2( 1, -7 )
+texture = ExtResource( 2 )
+hframes = 4
+vframes = 4
+frame = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Panel/Objeto4"]
+shape = SubResource( 3 )
+
+[node name="Objeto5" type="Area2D" parent="Panel"]
+position = Vector2( 204, 60 )
+
+[node name="Precio5" type="RichTextLabel" parent="Panel/Objeto5"]
+material = SubResource( 4 )
+offset_left = -14.0
+offset_top = -19.0
+offset_right = 136.0
+offset_bottom = 46.0
+scale = Vector2( 0.2, 0.2 )
+theme_override_fonts/normal_font = SubResource( 5 )
+bbcode_enabled = true
+text = "[center] [color=#00FFFF]15"
+text = " 15"
+scroll_active = false
+
+[node name="Linterna" type="Sprite2D" parent="Panel/Objeto5"]
+position = Vector2( 0, -4 )
+texture = ExtResource( 2 )
+hframes = 4
+vframes = 4
+frame = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Panel/Objeto5"]
+shape = SubResource( 3 )
+
+[node name="Camera2D" type="Camera2D" parent="."]
+current = true
+zoom = Vector2( 0.4, 0.4 )

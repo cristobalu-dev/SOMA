@@ -1,0 +1,40 @@
+[gd_scene load_steps=5 format=2]
+
+[ext_resource path="res://SPRITES/Assets.png" type="Texture2D" id=2]
+
+[sub_resource type="FontFile" id=1]
+
+[sub_resource type="StyleBoxFlat" id=2]
+bg_color = Color( 1, 1, 1, 1 )
+
+[sub_resource type="StyleBoxFlat" id=3]
+bg_color = Color( 0, 0, 0, 1 )
+
+[node name="LoadingSign" type="Node2D"]
+
+[node name="Label" type="Label" parent="."]
+offset_left = -592.0
+offset_top = -98.25
+offset_bottom = 0.75
+text = "El SOMA es una droga la cual hace efecto de tal manera que las personas son capaces de desvanecer sus malos deseos en solo un instante. Luego de un desastre industria, no existe otra manera de volver a sus raíces sin escapar del establecimiento. Consumir el SOMA te ayudará a facilitar las cosas."
+align = 1
+valign = 1
+autowrap = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2( -288, -242.25 )
+scale = Vector2( 4.73, 5.46739 )
+texture = ExtResource( 2 )
+hframes = 14
+vframes = 15
+frame = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="."]
+offset_left = -581.0
+offset_top = -106.25
+offset_right = -5.0
+offset_bottom = -100.25
+theme_override_fonts/font = SubResource( 1 )
+theme_override_styles/fg = SubResource( 2 )
+theme_override_styles/bg = SubResource( 3 )
+value = 30.0

@@ -1,0 +1,7 @@
+extends Sprite2D
+
+
+func _process(delta):
+	if SomaConsole.ingame == false:
+		look_at(get_global_mouse_position())
+

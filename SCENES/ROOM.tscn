@@ -1,0 +1,43 @@
+[gd_scene load_steps=2 format=2]
+
+[ext_resource path="res://Characters/MrCharlesPLAYER.tscn" type="PackedScene" id=1]
+
+[node name="ROOM" type="Node2D"]
+
+[node name="Panel" type="Panel" parent="."]
+offset_left = -96.0
+offset_top = -60.0
+offset_right = 176.0
+offset_bottom = 30.0
+pivot_offset = Vector2( 64, -2 )
+
+[node name="Panel2" type="Panel" parent="."]
+offset_left = -96.0
+offset_top = 40.0
+offset_right = 272.0
+offset_bottom = 160.0
+pivot_offset = Vector2( 64, -2 )
+
+[node name="Panel3" type="Panel" parent="."]
+offset_left = -96.0
+offset_top = 188.0
+offset_right = 784.0
+offset_bottom = 384.0
+pivot_offset = Vector2( 64, -2 )
+
+[node name="Panel4" type="Panel" parent="."]
+offset_left = -96.0
+offset_top = 416.0
+offset_right = 784.0
+offset_bottom = 508.0
+pivot_offset = Vector2( -304, -464 )
+
+[node name="Panel5" type="Panel" parent="."]
+offset_left = -96.0
+offset_top = 544.0
+offset_right = 320.0
+offset_bottom = 832.0
+pivot_offset = Vector2( -484, -420 )
+
+[node name="MrCharlesPLAYER" parent="." instance=ExtResource( 1 )]
+position = Vector2( -56, -16 )

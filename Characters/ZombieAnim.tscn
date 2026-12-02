@@ -1,0 +1,225 @@
+[gd_scene load_steps=12 format=2]
+
+[ext_resource path="res://SPRITES/ZOMBIE_ONE_SOMA_BODY.png" type="Texture2D" id=1]
+[ext_resource path="res://Sonidos/StepSound.wav" type="AudioStream" id=4]
+[ext_resource path="res://Sonidos/Set_Gun_Sound.wav" type="AudioStream" id=5]
+[ext_resource path="res://SPRITES/SOMA_ITEM.png" type="Texture2D" id=6]
+[ext_resource path="res://Sonidos/Melee_Attack.wav" type="AudioStream" id=10]
+[ext_resource path="res://Sonidos/ShotGun.wav" type="AudioStream" id=11]
+[ext_resource path="res://Sonidos/No_Ammo.wav" type="AudioStream" id=12]
+[ext_resource path="res://Sonidos/Pistol_Shoot.wav" type="AudioStream" id=13]
+[ext_resource path="res://Sonidos/AK_Sound.wav" type="AudioStream" id=14]
+[ext_resource path="res://Sonidos/Silence_gun.wav" type="AudioStream" id=15]
+
+[sub_resource type="OccluderPolygon2D" id=5]
+polygon = PackedVector2Array( 0, 4, 3, 4, 3, 4, 0, 4 )
+
+[node name="ZombieAnim" type="Node2D"]
+
+[node name="ZomAnim" type="Node2D" parent="."]
+
+[node name="Anim" type="Node2D" parent="ZomAnim"]
+
+[node name="Torso1" type="Sprite2D" parent="ZomAnim/Anim"]
+position = Vector2( 0, 0.132598 )
+texture = ExtResource( 1 )
+offset = Vector2( 0, -6 )
+hframes = 4
+vframes = 8
+frame = 1
+
+[node name="Cabeza" type="Sprite2D" parent="ZomAnim/Anim/Torso1"]
+position = Vector2( 0, -11.1153 )
+texture = ExtResource( 1 )
+offset = Vector2( 0, -4.75 )
+hframes = 4
+vframes = 8
+
+[node name="Mandíbula" type="Sprite2D" parent="ZomAnim/Anim/Torso1"]
+position = Vector2( -2, -13.1326 )
+rotation = 0.319577
+texture = ExtResource( 1 )
+offset = Vector2( 2, -2.75 )
+hframes = 4
+vframes = 8
+frame = 3
+
+[node name="Brazo1" type="Sprite2D" parent="ZomAnim/Anim/Torso1"]
+position = Vector2( -3, -7 )
+rotation = 0.0166509
+texture = ExtResource( 1 )
+offset = Vector2( -1, 2 )
+hframes = 4
+vframes = 8
+frame = 10
+
+[node name="Brazo2" type="Sprite2D" parent="ZomAnim/Anim/Torso1/Brazo1"]
+modulate = Color( 0.843137, 0.843137, 0.843137, 1 )
+position = Vector2( -2, 6 )
+texture = ExtResource( 1 )
+offset = Vector2( 1, 4 )
+hframes = 4
+vframes = 8
+frame = 11
+
+[node name="Brazo3" type="Sprite2D" parent="ZomAnim/Anim/Torso1/Brazo1/Brazo2"]
+position = Vector2( 1, 7 )
+texture = ExtResource( 1 )
+hframes = 4
+vframes = 8
+frame = 12
+
+[node name="SomaItem" type="Sprite2D" parent="ZomAnim/Anim/Torso1/Brazo1/Brazo2/Brazo3"]
+visible = false
+show_behind_parent = true
+position = Vector2( 0.418008, 1.74594 )
+rotation = 1.48087
+scale = Vector2( 0.747358, 0.738013 )
+texture = ExtResource( 6 )
+offset = Vector2( 5.66907, -2.16429 )
+hframes = 4
+vframes = 8
+frame = 8
+
+[node name="Brazo4" type="Sprite2D" parent="ZomAnim/Anim/Torso1"]
+modulate = Color( 0.552941, 0.552941, 0.552941, 1 )
+show_behind_parent = true
+position = Vector2( 2, -6.25 )
+rotation = -0.136222
+texture = ExtResource( 1 )
+offset = Vector2( -0.0431185, 2.76973 )
+hframes = 4
+vframes = 8
+frame = 10
+
+[node name="Brazo5" type="Sprite2D" parent="ZomAnim/Anim/Torso1/Brazo4"]
+position = Vector2( -2, 6 )
+texture = ExtResource( 1 )
+offset = Vector2( 1.23649, 3.03663 )
+hframes = 4
+vframes = 8
+frame = 11
+
+[node name="Brazo6" type="Sprite2D" parent="ZomAnim/Anim/Torso1/Brazo4/Brazo5"]
+position = Vector2( 2, 7.02938 )
+texture = ExtResource( 1 )
+flip_h = true
+hframes = 4
+vframes = 8
+frame = 12
+
+[node name="Torso2" type="Sprite2D" parent="ZomAnim/Anim/Torso1"]
+modulate = Color( 0.701961, 0.701961, 0.701961, 1 )
+show_behind_parent = true
+position = Vector2( 0, 1.8674 )
+texture = ExtResource( 1 )
+offset = Vector2( 0, 2 )
+hframes = 4
+vframes = 8
+frame = 2
+
+[node name="Pierna4" type="Sprite2D" parent="ZomAnim/Anim/Torso1/Torso2"]
+modulate = Color( 0.552941, 0.552941, 0.552941, 1 )
+position = Vector2( 1, 10 )
+texture = ExtResource( 1 )
+offset = Vector2( 0, 3 )
+hframes = 4
+vframes = 8
+frame = 8
+
+[node name="Pierna5" type="Sprite2D" parent="ZomAnim/Anim/Torso1/Torso2/Pierna4"]
+position = Vector2( 1, 8 )
+texture = ExtResource( 1 )
+offset = Vector2( -1, 2 )
+hframes = 4
+vframes = 8
+frame = 8
+
+[node name="Pierna6" type="Sprite2D" parent="ZomAnim/Anim/Torso1/Torso2/Pierna4/Pierna5"]
+position = Vector2( -1, 4 )
+texture = ExtResource( 1 )
+offset = Vector2( 1, 0.999996 )
+hframes = 4
+vframes = 8
+frame = 7
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="ZomAnim/Anim/Torso1/Torso2/Pierna4/Pierna5/Pierna6"]
+position = Vector2( 0, 4.76837e-07 )
+occluder = SubResource( 5 )
+
+[node name="Pierna1" type="Sprite2D" parent="ZomAnim/Anim/Torso1/Torso2"]
+position = Vector2( -1, 9 )
+texture = ExtResource( 1 )
+offset = Vector2( 0, 3 )
+hframes = 4
+vframes = 8
+frame = 5
+
+[node name="Pierna2" type="Sprite2D" parent="ZomAnim/Anim/Torso1/Torso2/Pierna1"]
+position = Vector2( 0, 8 )
+texture = ExtResource( 1 )
+offset = Vector2( -1, 2 )
+hframes = 4
+vframes = 8
+frame = 6
+
+[node name="Pierna3" type="Sprite2D" parent="ZomAnim/Anim/Torso1/Torso2/Pierna1/Pierna2"]
+position = Vector2( -1, 5 )
+texture = ExtResource( 1 )
+offset = Vector2( 1, 1 )
+hframes = 4
+vframes = 8
+frame = 7
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="ZomAnim/Anim/Torso1/Torso2/Pierna1/Pierna2/Pierna3"]
+position = Vector2( 0.298197, 0.0250721 )
+occluder = SubResource( 5 )
+
+[node name="FootStep" type="AudioStreamPlayer2D" parent="ZomAnim/Anim"]
+stream = ExtResource( 4 )
+pitch_scale = 1.13
+max_distance = 300.0
+
+[node name="Set_Gun" type="AudioStreamPlayer2D" parent="ZomAnim/Anim"]
+position = Vector2( -1, 17 )
+stream = ExtResource( 5 )
+pitch_scale = 1.52
+max_distance = 300.0
+
+[node name="Shot" type="AudioStreamPlayer2D" parent="ZomAnim/Anim"]
+position = Vector2( -1, 17 )
+stream = ExtResource( 13 )
+volume_db = 9.989
+max_distance = 1000.0
+
+[node name="SilencedShot" type="AudioStreamPlayer2D" parent="ZomAnim/Anim"]
+position = Vector2( -1, 17 )
+stream = ExtResource( 15 )
+volume_db = 2.909
+pitch_scale = 1.5
+max_distance = 1000.0
+
+[node name="AKshot" type="AudioStreamPlayer2D" parent="ZomAnim/Anim"]
+position = Vector2( -1, 17 )
+stream = ExtResource( 14 )
+volume_db = 5.818
+max_distance = 1000.0
+
+[node name="No Ammo" type="AudioStreamPlayer2D" parent="ZomAnim/Anim"]
+position = Vector2( -1, 17 )
+stream = ExtResource( 12 )
+volume_db = 5.818
+max_distance = 1000.0
+
+[node name="MeleeAttack" type="AudioStreamPlayer2D" parent="ZomAnim/Anim"]
+position = Vector2( -1, 17 )
+stream = ExtResource( 10 )
+volume_db = 5.818
+max_distance = 1000.0
+
+[node name="Shotgun" type="AudioStreamPlayer2D" parent="ZomAnim/Anim"]
+position = Vector2( -1, 17 )
+stream = ExtResource( 11 )
+volume_db = 5.818
+pitch_scale = 1.16
+max_distance = 1000.0

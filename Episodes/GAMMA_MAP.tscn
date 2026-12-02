@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3 uid="uid://y41uwn723emo"]
+
+[ext_resource type="PackedScene" path="res://Episodes/Lobby.tscn" id="1"]
+[ext_resource type="Script" uid="uid://bimf04godo1b" path="res://Episodes/GAMMA_MAP.gd" id="2"]
+
+[node name="GAMMA_MAP" type="Node2D"]
+script = ExtResource("2")
+
+[node name="Lobby" parent="." instance=ExtResource("1")]
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0, 0.290196, 0.423529, 1)

@@ -1,0 +1,107 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://SPRITES/ButtonOne.png" type="Texture2D" id=1]
+[ext_resource path="res://SPRITES/ButtonOnePressed.png" type="Texture2D" id=2]
+[ext_resource path="res://HUD/ANDROID_INPUT.gd" type="Script" id=3]
+
+[node name="ANDROID_INPUT" type="CanvasLayer"]
+layer = 4
+script = ExtResource( 3 )
+
+[node name="Node2D" type="Node2D" parent="."]
+
+[node name="Label" type="Label" parent="Node2D"]
+offset_left = 40.0
+offset_top = 560.0
+offset_right = 128.0
+offset_bottom = 574.0
+text = "Izquierda"
+align = 1
+
+[node name="Label2" type="Label" parent="Node2D"]
+offset_left = 176.0
+offset_top = 560.0
+offset_right = 264.0
+offset_bottom = 574.0
+text = "Derecha"
+align = 1
+
+[node name="Label3" type="Label" parent="Node2D"]
+offset_left = 880.0
+offset_top = 560.0
+offset_right = 968.0
+offset_bottom = 574.0
+text = "Interactuar"
+align = 1
+
+[node name="Label4" type="Label" parent="Node2D"]
+offset_left = 1000.0
+offset_top = 560.0
+offset_right = 1088.0
+offset_bottom = 574.0
+text = "Apuntar"
+align = 1
+
+[node name="Label5" type="Label" parent="Node2D"]
+offset_left = 1128.0
+offset_top = 432.0
+offset_right = 1216.0
+offset_bottom = 446.0
+text = "Correr"
+align = 1
+
+[node name="Label6" type="Label" parent="Node2D"]
+offset_left = 1128.0
+offset_top = 560.0
+offset_right = 1216.0
+offset_bottom = 574.0
+text = "Atacar"
+align = 1
+
+[node name="PalancaIzquierda" type="Node2D" parent="Node2D"]
+
+[node name="BotonesIzquierdos" type="Node2D" parent="Node2D"]
+
+[node name="Left" type="TouchScreenButton" parent="Node2D/BotonesIzquierdos"]
+position = Vector2( 24, 560 )
+scale = Vector2( 4, 4.26667 )
+normal = ExtResource( 1 )
+pressed = ExtResource( 2 )
+action = "LEFT"
+
+[node name="Right" type="TouchScreenButton" parent="Node2D/BotonesIzquierdos"]
+position = Vector2( 160, 560 )
+scale = Vector2( 4, 4.26667 )
+normal = ExtResource( 1 )
+pressed = ExtResource( 2 )
+action = "RIGHT"
+
+[node name="BotonesDerechos" type="Node2D" parent="Node2D"]
+
+[node name="Interactuar" type="TouchScreenButton" parent="Node2D/BotonesDerechos"]
+position = Vector2( 864, 560 )
+scale = Vector2( 4, 4.26667 )
+normal = ExtResource( 1 )
+pressed = ExtResource( 2 )
+action = "INTERACT"
+
+[node name="ClickDer" type="TouchScreenButton" parent="Node2D/BotonesDerechos"]
+position = Vector2( 984, 560 )
+scale = Vector2( 4, 4.26667 )
+normal = ExtResource( 1 )
+pressed = ExtResource( 2 )
+action = "CLICKDER"
+
+[node name="Atacar" type="TouchScreenButton" parent="Node2D/BotonesDerechos"]
+position = Vector2( 1112, 560 )
+scale = Vector2( 4, 4.26667 )
+normal = ExtResource( 1 )
+pressed = ExtResource( 2 )
+action = "click"
+
+[node name="Run" type="TouchScreenButton" parent="Node2D/BotonesDerechos"]
+position = Vector2( 1112, 432 )
+scale = Vector2( 4, 4.26667 )
+normal = ExtResource( 1 )
+pressed = ExtResource( 2 )
+action = "RUN"
